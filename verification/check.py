@@ -123,6 +123,10 @@ def check_nonuniform():
     weighted = basis * s[indices]**(alpha/2)
     first = weighted.conj().T @ test @ weighted
     factors = s[indices]**(1-alpha) / D
+    # The power that enters hypercontractivity must recover exactly the
+    # original mass. Matching the product alone would allow other splits.
+    close(np.sum((D*factors)**(1+eta)) / D, mass)
+    require(1-2*alpha > 0, "concentration penalty")
     second = sign[indices][:, band] * np.sqrt(factors[:, None] * prob[band])
     heavy = psi[:, band] * np.tile(s >= lam, K)[:, None]
     success = np.sum(heavy.conj() * (test @ heavy) * prob[band]).real
