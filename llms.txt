@@ -1,0 +1,21 @@
+# Dephasing Code Sensing
+
+> Independent Pauli Z flips, an isometric quantum code and an inaccessible reference. Optimal entanglement transmission forces a sharp minimum of locally measurable noise information.
+
+Start with [the question and 81.83% example](README.md).
+At fixed interior p below 1/2 and fixed Gaussian offset b, require both the second-order dimension and fidelity approaching Φ(b). Differentiate at a fixed design. The receiver has only the noisy encoded maximally mixed logical marginal. The sharp fraction is a minimum over optimal code sequences. Readout is collective and no efficient implementation is claimed.
+
+## Questions
+
+- [What is the theorem?](science/README.md) Definitions, resource accounting, quantifiers and proof route.
+- [What rules out hidden concentrations?](science/delocalization.md) Bell test, phase characters and the scalar hypercontractive estimate.
+- [What can be measured without seeing the reference?](science/readout.md) Ranks, translated noise, a gentle instrument and the conditional score.
+- [Why can the receiver do no better on some codes?](science/sharpness.md) Full-rank binary checks, sufficiency of the syndrome, signed collisions and deterministic selection.
+- [What can remain hidden?](science/limits.md) Exact counts and distinguishability in the upper tail.
+- [What is inherited?](science/sources.md) Compare the coding benchmark, syndrome estimation and the [bibliography](references/README.md).
+
+## Learning and verification
+
+- [Watrous bridge](learning/BRIDGE.md) Connect registers, channels, mapping fidelity and instruments to the physical setup.
+- [30 milestones](learning/MILESTONES.md) Follow dependency order from a phase flip to the sharp minimum.
+- [Reproduce finite checks](verification/README.md) Run python3 verification/check.py at the repository root. These checks test identities. The asymptotic guarantees require the proofs.
