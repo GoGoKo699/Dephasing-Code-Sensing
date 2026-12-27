@@ -109,6 +109,32 @@ def check_nonuniform():
     bound = np.mean((D*r)**(1+eta))**(2/(1+eta))
     require(collision <= bound + 1e-10, "hypercontractive bound")
 
+    # Weighted factorization on a proper set of heavy coordinates.
+    alpha = eta / (1 + eta)
+    s = D * q
+    lam = (1 + s.max()) / 2
+    indices = np.flatnonzero(s >= lam)
+    mass = q[indices].sum()
+    band = (weight == 1) | (weight == 2)
+    basis = np.zeros((K*D, len(indices)), dtype=complex)
+    for col, j in enumerate(indices):
+        basis[j::D, col] = v[j, :] / sqrt(K*q[j])
+    close(basis.conj().T @ basis, np.eye(len(indices)))
+    weighted = basis * s[indices]**(alpha/2)
+    first = weighted.conj().T @ test @ weighted
+    factors = s[indices]**(1-alpha) / D
+    second = sign[indices][:, band] * np.sqrt(factors[:, None] * prob[band])
+    heavy = psi[:, band] * np.tile(s >= lam, K)[:, None]
+    success = np.sum(heavy.conj() * (test @ heavy) * prob[band]).real
+    close(weighted @ second, heavy * np.sqrt(prob[band]))
+    close(np.trace(first @ second @ second.T), success)
+    first_sq = np.linalg.norm(first)**2
+    second_sq = np.linalg.norm(second @ second.T)**2
+    require(first_sq <= (D/K)*lam**(2*alpha-1)*mass + 1e-10, "decoder factor")
+    require(second_sq <= prob[band].max()*mass**(2/(1+eta)) + 1e-10,
+            "noise factor")
+    require(success**2 <= first_sq * second_sq + 1e-10, "combined bound")
+
     # Physical projector onto the weight-zero image, lifted to the reference.
     proj = np.kron(np.eye(K), v @ v.conj().T)
     hit = np.sum(psi.conj() * (proj @ psi), axis=0).real

@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Proof of delocalization](delocalization.md) · [Readout](readout.md) · [Tightness](sharpness.md) · [Sources](sources.md)
 
-A decoder is usually judged by how well it restores an unknown state. Now give the receiver a second task. From the same block, estimate how noisy the channel was. The transmitter supplies no test qubits and the channel supplies no flags. Must an optimal code leave enough evidence to do this?
+A decoder is usually judged by how well it restores an unknown state. Now give the receiver a second task. From the same block, estimate how noisy the channel was. The experiment supplies no additional test qubits and the channel supplies no flags. Must an optimal code leave enough evidence to do this?
 
 The answer depends on **how close to capacity** the code operates. The natural scale is the standard deviation of the information in the noise. At that scale we get a sharp guarantee, even for a code with no designated syndrome measurement.
 

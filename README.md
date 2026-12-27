@@ -4,7 +4,7 @@
 
 ## Where the extra information comes from
 
-At this operating point the limiting entanglement fidelity is one half. Imagine a counter that tracks the fluctuation in the number of flips below the mean, then lights up a single overflow indicator above it. The resolved part supplies half the full information. How often the indicator lights up supplies another $`1/\pi`$. Even a block that tells us little about the data can tell us something about the channel.
+At this operating point the limiting entanglement fidelity is one half. Imagine a counter that tracks the fluctuation in the number of flips below the mean, then lights up a single overflow indicator above it. The resolved part supplies half the full information. How often the indicator lights up supplies another $`1/\pi`$. The overflow event can therefore carry information even when recovery is unlikely.
 
 | Receiver observation at the central offset | Fraction of full information |
 |---|---:|
